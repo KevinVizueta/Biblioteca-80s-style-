@@ -1,0 +1,208 @@
+═══════════════════════════════════════════════════════════════════════════════
+                    GUÍA RÁPIDA - BIBLIOTECA 80
+═══════════════════════════════════════════════════════════════════════════════
+
+⚡ ACCESO INMEDIATO:
+   http://localhost/biblioteca80/
+
+
+📋 ARCHIVOS IMPORTANTES:
+═══════════════════════════════════════════════════════════════════════════════
+
+LEER PRIMERO:
+  → README.md                  (Documentación completa)
+  → INSTALL.md                 (Instalación paso a paso)
+
+CONFIGURACIÓN:
+  → db.php                     (Credenciales de BD)
+  → config.php                 (Configuración general)
+
+BD:
+  → database.sql               (Script para crear todo)
+
+CÓDIGO:
+  → index.php                  (Pantalla principal)
+  → libros.php, estudiante.php, prestamos.php, etc.
+  → style.css                  (Todos los estilos retro)
+
+
+ INSTALACIÓN RÁPIDA:
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Copiar carpeta biblioteca80/ a:
+   C:\xampp\htdocs\
+
+2. Crear base de datos:
+   • Abrir: http://localhost/phpmyadmin
+   • Usuario: root (sin contraseña por defecto)
+   • Crear base de datos: "biblioteca80"
+   • Ir a SQL y ejecutar: database.sql
+
+3. Acceder:
+   http://localhost/biblioteca80/
+
+¡LISTO! 🎉
+
+
+📚 QUÉ HACE CADA PÁGINA:
+═══════════════════════════════════════════════════════════════════════════════
+
+index.php
+  └─ MENÚ PRINCIPAL
+     ├─ ► GESTIÓN LIBROS → Agregar/editar/eliminar libros
+     ├─ ► ESTUDIANTES → Gestionar estudiantes
+     ├─ ► PRÉSTAMOS → Registrar préstamos
+     ├─ ► VENCIDOS → Ver alertas de préstamos vencidos
+     └─ ► TOP LEÍDOS → Estadísticas de libros populares
+
+libros.php
+  └─ Registrar nuevo libro
+     Editar: editar_libro.php
+     Eliminar: eliminar.php?tipo=libro&id=X
+
+estudiante.php
+  └─ Registrar nuevo estudiante
+     Editar: editar_estudiantes.php
+     Eliminar: eliminar.php?tipo=estudiante&id=X
+
+prestamos.php
+  └─ Registrar nuevo préstamo
+     Editar: editar_prestamo.php
+     Eliminar: eliminar.php?tipo=prestamo&id=X
+
+vencidos.php
+  └─ Mostrar préstamos con más de 14 días
+
+leidos.php
+  └─ Top 10 de libros más populares
+
+
+🎨 INTERFAZ RETRO:
+═══════════════════════════════════════════════════════════════════════════════
+
+COLORES:
+  • Verde neón: #00ff00 (principal)
+  • Amarillo: #ffff00 (títulos)
+  • Rojo: #ff6666 (alertas)
+  • Negro: #000000 (fondo)
+
+EFECTOS:
+  • Scanlines (líneas horizontales)
+  • Parpadeo sutil
+  • Brillo en texto
+  • Bordes ASCII
+
+Editar estilos: style.css
+
+
+🔐 SEGURIDAD IMPLEMENTADA:
+═══════════════════════════════════════════════════════════════════════════════
+
+ SQL Injection: Prepared statements
+ XSS: htmlspecialchars()
+ Type validation: int, string, trim
+ Error handling: Mensajes seguros
+ ID validation: Pre-consulta
+
+
+🗄️ BASE DE DATOS:
+═══════════════════════════════════════════════════════════════════════════════
+
+Tablas:
+  • libros (id, titulo, copias, veces_leido, fecha_creacion)
+  • estudiantes (id, nombre, fecha_registro)
+  • prestamos (id, estudiante_id, libro_id, dias, fecha_prestamo)
+
+Relaciones:
+  • prestamos.estudiante_id → estudiantes.id
+  • prestamos.libro_id → libros.id
+
+
+FLUJO TÍPICO DE USO:
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Registrar estudiantes
+   index.php → ► ESTUDIANTES → Ingresar nombre
+
+2. Registrar libros
+   index.php → ► GESTIÓN LIBROS → Ingresar título y copias
+
+3. Crear préstamos
+   index.php → ► PRÉSTAMOS → Seleccionar estudiante y libro
+
+4. Monitorear
+   index.php → ► VENCIDOS (alertas de demora)
+   index.php → ► TOP LEÍDOS (estadísticas)
+
+
+📱 CARACTERÍSTICAS ESPECIALES:
+═══════════════════════════════════════════════════════════════════════════════
+
+Contadores en barra de estado:
+  [LIBROS] Total: 12 │ OK
+
+Gráficos ASCII en top leídos:
+  ▓▓▓▓▓▓▓░░░ 70% (popularidad)
+
+Alertas visuales:
+  ✓ Éxito (verde)
+  ✗ Error (rojo)
+  ⚠ Advertencia (amarillo)
+
+Medallas en ranking:
+  🥇 #1 - Oro
+  🥈 #2 - Plata
+  🥉 #3 - Bronce
+
+
+ MANTENIMIENTO:
+═══════════════════════════════════════════════════════════════════════════════
+
+Backup de BD:
+  mysqldump -u root biblioteca80 > backup.sql
+
+Restaurar:
+  mysql -u root biblioteca80 < backup.sql
+
+Limpiar préstamos muy viejos:
+  DELETE FROM prestamos WHERE dias > 365;
+
+Resetear contador:
+  UPDATE libros SET veces_leido = 0;
+
+
+💡 TIPS:
+═══════════════════════════════════════════════════════════════════════════════
+
+• Cambiar colores: Editar :root en style.css
+• Cambiar título: Editar <title> en cada archivo
+• Agregar campos: Modificar tabla en database.sql
+• Cambiar límite de vencido: Buscar "14" en código
+• Activar logs: Descomentar en config.php
+
+
+ ARCHIVOS DE REFERENCIA:
+═══════════════════════════════════════════════════════════════════════════════
+
+Documentación:
+  README.md          → Guía completa
+  INSTALL.md         → Instalación detallada
+  
+  PROJ
+
+SQL:
+  database.sql       → Crear todo desde cero
+
+Configuración:
+  db.php             → Conexión
+  config.php         → Configuración
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+                    ✓ SISTEMA COMPLETAMENTE FUNCIONAL
+
+              Código limpio, seguro y con diseño retro años 80
+                   Listo para usar INMEDIATAMENTE
+
+═══════════════════════════════════════════════════════════════════════════════
